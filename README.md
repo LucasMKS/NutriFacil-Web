@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NutriFácil Web
 
-## Getting Started
+Interface do projeto acadêmico [NutriFácil](https://github.com/LucasMKS/NutriFacil-A3), feita com Next.js 15 e TypeScript.
 
-First, run the development server:
+As telas de IMC, taxa metabólica basal e consumo de água reaproveitam dados preenchidos no navegador. Na tela de dieta, dá para selecionar alimentos por grupo e pedir sugestões de receitas.
 
-```bash
+## Rodar localmente
+
+Use Node.js 22 e npm.
+
+```sh
+git clone https://github.com/LucasMKS/NutriFacil-Web.git
+cd NutriFacil-Web
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [localhost:3000](http://localhost:3000). A interface usa por padrão a API hospedada no Railway. Para testar tudo localmente, inicie a [API em Java](https://github.com/LucasMKS/NutriFacil-A3#rodar-e-testar) e altere a constante em [src/lib/api.tsx](src/lib/api.tsx).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```ts
+const API_URL = "http://localhost:8080/api";
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Mantenha o front-end em `http://localhost:3000`. Essa é a origem local aceita pela [configuração de CORS da API](https://github.com/LucasMKS/NutriFacil-A3/blob/main/src/main/java/com/gqs/nutrifacil/config/CorsConfig.java).
 
-## Learn More
+## Um fluxo para conferir
 
-To learn more about Next.js, take a look at the following resources:
+1. Em [IMC](http://localhost:3000/imc), use dados fictícios, por exemplo 70 kg e 1,75 m, e calcule o resultado.
+2. Abra [TMB](http://localhost:3000/tmb). O peso e a altura já devem aparecer preenchidos.
+3. Informe a idade e o sexo e faça o segundo cálculo. Na [tela de TMB](src/app/tmb/page.tsx), a altura é convertida de metros para centímetros antes do envio.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Os [dados salvos](src/lib/storage.ts) ficam no `localStorage` do navegador. Para recomeçar em um computador compartilhado, limpe os dados do site ou use uma janela privada.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+A tela de [dieta](src/app/dieta/page.tsx) separa a consulta de alimentos da geração de receitas. Só a segunda parte depende de uma chave da Perplexity, configurada no back-end.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Para verificar a compilação, rode `npm run build`.
